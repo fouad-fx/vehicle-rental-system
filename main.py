@@ -42,19 +42,35 @@ def calculate():
 
 window = tk.Tk()
 window.title("Vehicle Rental")
-window.geometry("300x220")
+window.geometry("360x340")
+window.configure(bg="#f4f6f8")
 
-tk.Label(window, text="Vehicle").pack(pady=5)
-choice = ttk.Combobox(window, values=list(vehicles), state="readonly")
+style = ttk.Style()
+style.theme_use("clam")
+style.configure("TFrame", background="white")
+style.configure("TLabel", background="white", font=("Segoe UI", 11))
+style.configure("Title.TLabel", font=("Segoe UI", 16, "bold"))
+style.configure("Total.TLabel", font=("Segoe UI", 14, "bold"), foreground="#16a34a")
+style.configure("TButton", font=("Segoe UI", 11, "bold"), padding=8,
+                background="#2563eb", foreground="white")
+style.map("TButton", background=[("active", "#1d4ed8")])
+
+card = ttk.Frame(window, padding=24)
+card.pack(expand=True, fill="both", padx=16, pady=16)
+
+ttk.Label(card, text="Vehicle Rental", style="Title.TLabel").pack(pady=(0, 16))
+
+ttk.Label(card, text="Vehicle").pack(anchor="w")
+choice = ttk.Combobox(card, values=list(vehicles), state="readonly")
 choice.current(0)
-choice.pack()
+choice.pack(fill="x", pady=(4, 12))
 
-tk.Label(window, text="Days").pack(pady=5)
-days_entry = tk.Entry(window)
-days_entry.pack()
+ttk.Label(card, text="Days").pack(anchor="w")
+days_entry = ttk.Entry(card)
+days_entry.pack(fill="x", pady=(4, 16))
 
-tk.Button(window, text="Calculate", command=calculate).pack(pady=10)
-result = tk.Label(window, text="")
-result.pack()
+ttk.Button(card, text="Calculate", command=calculate).pack(fill="x")
+result = ttk.Label(card, text="", style="Total.TLabel")
+result.pack(pady=(16, 0))
 
 window.mainloop()
